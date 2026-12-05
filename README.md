@@ -7,11 +7,11 @@ A GNOME Shell 50 top-panel indicator for every running Claude Code session. It f
 
 cswap is optional.
 
-```
-✳ ● 2  ⚠ 1  ○ 3  ▬ 43%      busy · waiting for you (orange) · idle · 5-hour quota
-```
+<p align="center"><img src="docs/panel.png" width="580" alt="Panel indicator: 2 working, 1 waiting, 2 idle, 71% of the 5-hour quota used"></p>
 
-The icon spins while a session works, and the orange count blinks while one is waiting for you.
+The panel shows sessions that are working (blue), waiting for you (orange) and idle, plus the 5-hour quota of the busiest account. The icon spins while a session works, and the orange count blinks while one is waiting for you.
+
+<p align="center"><img src="docs/menu.png" width="541" alt="Menu: sessions grouped by account with quota bars, live activity, model, context and a status timeline"></p>
 
 ## The menu
 
@@ -34,12 +34,16 @@ Accounts with no running session are listed under **Other accounts** with their 
 
 ## Notifications
 
+<p align="center"><img src="docs/notification.png" width="533" alt="Notification: pixel-garden needs you, Permission prompt, Bash, Run the test suite"></p>
+
 - **"<name> needs you"** when a session starts waiting for a permission decision or an answer. It names the tool, for example `Permission prompt · Bash · Run the test suite`, and is withdrawn once you respond. A dialog you open yourself from an idle prompt, like `/model` or `/config`, doesn't notify.
 - **"<name> finished"** when a working session goes idle and stays idle for 2 s. It quotes the prompt that was finished.
 
 ## Settings
 
 Open them from **Settings…** in the menu, or run `gnome-extensions prefs claude-sessions@claude-gnome-hooks`. Every change applies immediately.
+
+<p align="center"><img src="docs/settings.png" width="460" alt="Settings window, Panel page: panel area, position in area, manual index, animations, quota in the panel, hide when nothing is running"></p>
 
 | Page | Settings |
 |---|---|
@@ -102,6 +106,8 @@ gjs -m test/dump.js [--all]       # print what the panel would show right now
 - **Copy resume command** gives `cd <dir> && cswap run N -- --resume <id>`, or `claude --resume <id>` with the matching `CLAUDE_CONFIG_DIR`. If the session is still running, that starts a second Claude on the same conversation.
 - **Context window** can't be read from the files, so it defaults to showing the token count only.
 - GNOME disables extensions while the screen is locked. Changes that happen while locked don't notify, but the panel shows the current state once you unlock.
+
+Screenshots use made-up accounts and sessions.
 
 ## License
 
