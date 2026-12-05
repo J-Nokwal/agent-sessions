@@ -1,4 +1,4 @@
-# Claude Sessions: GNOME Shell extension
+# Agent Sessions: GNOME Shell extension for Claude Code
 
 A GNOME Shell 50 top-panel indicator for every running Claude Code session. It finds sessions in three places:
 - the default `~/.claude` profile,
@@ -6,6 +6,8 @@ A GNOME Shell 50 top-panel indicator for every running Claude Code session. It f
 - any other `CLAUDE_CONFIG_DIR`.
 
 cswap is optional.
+
+Unofficial: not affiliated with or endorsed by Anthropic.
 
 <p align="center"><img src="docs/panel.png" width="580" alt="Panel indicator: 2 working, 1 waiting, 2 idle, 71% of the 5-hour quota used"></p>
 
@@ -41,7 +43,7 @@ Accounts with no running session are listed under **Other accounts** with their 
 
 ## Settings
 
-Open them from **Settings…** in the menu, or run `gnome-extensions prefs claude-sessions@claude-gnome-hooks`. Every change applies immediately.
+Open them from **Settings…** in the menu, or run `gnome-extensions prefs agent-sessions@j-nokwal.github.io`. Every change applies immediately.
 
 <p align="center"><img src="docs/settings.png" width="460" alt="Settings window, Panel page: panel area, position in area, manual index, animations, quota in the panel, hide when nothing is running"></p>
 
@@ -74,7 +76,7 @@ No hooks, network calls or credentials are involved. Everything is read from loc
 ./install.sh
 ```
 
-The script compiles the settings schema and symlinks `extension/` into `~/.local/share/gnome-shell/extensions/`. On Wayland, GNOME Shell only discovers new extensions at startup, so either log out and back in, then run `gnome-extensions enable claude-sessions@claude-gnome-hooks`, or use the live load below.
+The script compiles the settings schema and symlinks `extension/` into `~/.local/share/gnome-shell/extensions/`. On Wayland, GNOME Shell only discovers new extensions at startup, so either log out and back in, then run `gnome-extensions enable agent-sessions@j-nokwal.github.io`, or use the live load below.
 
 ### Without logging out
 
@@ -89,7 +91,15 @@ Then:
 
 This loads the extension into the running shell and marks it enabled, so it also starts at every later login. Run the script again after editing the code to reload it.
 
-GNOME caches modules by path, so each run loads a fresh copy from `$XDG_RUNTIME_DIR/claude-sessions-live/`. That directory is cleared at logout.
+GNOME caches modules by path, so each run loads a fresh copy from `$XDG_RUNTIME_DIR/agent-sessions-live/`. That directory is cleared at logout.
+
+## Build a release zip
+
+```bash
+./pack.sh    # → dist/agent-sessions@j-nokwal.github.io.shell-extension.zip
+```
+
+That zip is what you upload at https://extensions.gnome.org/upload/.
 
 ## Test
 

@@ -65,7 +65,7 @@ export function openFolder(session) {
             global.create_app_launch_context(0, -1));
     } catch (e) {
         osd('dialog-error-symbolic', `Cannot open ${session.cwd}`);
-        console.warn(`[claude-sessions] open folder: ${e}`);
+        console.warn(`[agent-sessions] open folder: ${e}`);
     }
 }
 

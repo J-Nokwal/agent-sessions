@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <schemalist>
-  <schema id="org.gnome.shell.extensions.claude-sessions"
-          path="/org/gnome/shell/extensions/claude-sessions/">
+  <schema id="org.gnome.shell.extensions.agent-sessions"
+          path="/org/gnome/shell/extensions/agent-sessions/">
 
     <!-- Notifications -->
     <key name="notify-waiting" type="b">

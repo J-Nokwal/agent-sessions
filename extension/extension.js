@@ -1,4 +1,4 @@
-// Claude Sessions: shows running Claude Code sessions from every Claude
+// Agent Sessions: shows running Claude Code sessions from every Claude
 // profile (default ~/.claude, cswap profiles, any CLAUDE_CONFIG_DIR) in the
 // GNOME top panel.
 
@@ -7,7 +7,7 @@ import Gio from 'gi://Gio';
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-import {ClaudeSessionsIndicator} from './indicator.js';
+import {AgentSessionsIndicator} from './indicator.js';
 import {SessionNotifier} from './notifier.js';
 import {SessionScanner} from './scanner.js';
 
@@ -20,12 +20,12 @@ const DISPLAY_KEYS = [
 const POSITION_KEYS = ['panel-box', 'panel-position-mode', 'panel-index'];
 const SCANNER_KEYS = ['include-background', 'discover-config-dirs', 'extra-config-dirs', 'show-activity', 'show-model-context'];
 
-export default class ClaudeSessionsExtension extends Extension {
+export default class AgentSessionsExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
-        const gicon = Gio.FileIcon.new(this.dir.resolve_relative_path('icons/claude-sessions-symbolic.svg'));
+        const gicon = Gio.FileIcon.new(this.dir.resolve_relative_path('icons/agent-sessions-symbolic.svg'));
 
-        this._indicator = new ClaudeSessionsIndicator(this, gicon, this._settings);
+        this._indicator = new AgentSessionsIndicator(this, gicon, this._settings);
         const {box, index} = this._position();
         Main.panel.addToStatusArea(this.uuid, this._indicator, index, box);
 

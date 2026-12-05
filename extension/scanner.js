@@ -224,7 +224,7 @@ export class SessionScanner {
             })
             .catch(e => {
                 if (!this._destroyed && !isCancelled(e))
-                    console.error(`[claude-sessions] scan failed: ${e}\n${e.stack}`);
+                    console.error(`[agent-sessions] scan failed: ${e}\n${e.stack}`);
             })
             .finally(() => {
                 this._scanning = false;
@@ -581,7 +581,7 @@ export class SessionScanner {
                 monitor.connect('changed', () => this._queueDebouncedScan());
                 this._monitors.set(path, monitor);
             } catch (e) {
-                console.warn(`[claude-sessions] cannot watch ${path}: ${e}`);
+                console.warn(`[agent-sessions] cannot watch ${path}: ${e}`);
             }
         }
     }

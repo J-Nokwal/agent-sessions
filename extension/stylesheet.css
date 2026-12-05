@@ -1,196 +1,196 @@
 /* ---------- Panel button ---------- */
-.claude-sessions-box {
+.agent-sessions-box {
   spacing: 6px;
 }
 
-.claude-count {
+.agent-count {
   font-feature-settings: "tnum";
 }
 
-.claude-busy {
+.agent-busy {
   color: #62a0ea;
 }
 
-.claude-waiting {
+.agent-waiting {
   color: #ffa348;
   font-weight: bold;
 }
 
-.claude-panel-quota {
+.agent-panel-quota {
   spacing: 4px;
 }
 
-.claude-panel-quota-label {
+.agent-panel-quota-label {
   font-size: 0.8em;
   font-feature-settings: "tnum";
 }
 
 /* ---------- Bars (quota, context, panel) ---------- */
-.claude-bar {
+.agent-bar {
   height: 6px;
   border-radius: 3px;
   background-color: rgba(127, 127, 127, 0.28);
 }
 
-.claude-bar-thin {
+.agent-bar-thin {
   height: 4px;
   border-radius: 2px;
 }
 
-.claude-panel-bar {
+.agent-panel-bar {
   height: 5px;
   border-radius: 3px;
   background-color: rgba(255, 255, 255, 0.22);
 }
 
-.claude-bar-fill {
+.agent-bar-fill {
   height: 6px;
   border-radius: 3px;
 }
 
-.claude-bar-thin .claude-bar-fill {
+.agent-bar-thin .agent-bar-fill {
   height: 4px;
   border-radius: 2px;
 }
 
-.claude-panel-bar .claude-bar-fill {
+.agent-panel-bar .agent-bar-fill {
   height: 5px;
 }
 
-.claude-level-low { background-color: #57e389; }
-.claude-level-mid { background-color: #ffbe6f; }
-.claude-level-high { background-color: #ff7b63; }
-.claude-level-accent { background-color: #62a0ea; }
+.agent-level-low { background-color: #57e389; }
+.agent-level-mid { background-color: #ffbe6f; }
+.agent-level-high { background-color: #ff7b63; }
+.agent-level-accent { background-color: #62a0ea; }
 
-.claude-level-text-low { color: #8ff0a4; }
-.claude-level-text-mid { color: #ffbe6f; }
-.claude-level-text-high { color: #ff7b63; }
+.agent-level-text-low { color: #8ff0a4; }
+.agent-level-text-mid { color: #ffbe6f; }
+.agent-level-text-high { color: #ff7b63; }
 
 /* ---------- Profile header ---------- */
-.claude-profile-header {
+.agent-profile-header {
   padding-top: 6px;
   padding-bottom: 2px;
 }
 
-.claude-profile-box {
+.agent-profile-box {
   spacing: 4px;
   min-width: 440px;
 }
 
-.claude-profile-title-row {
+.agent-profile-title-row {
   spacing: 8px;
 }
 
-.claude-profile-title {
+.agent-profile-title {
   font-weight: bold;
   font-size: 0.9em;
   max-width: 400px;
 }
 
-.claude-profile-count,
-.claude-quota-row {
+.agent-profile-count,
+.agent-quota-row {
   font-size: 0.82em;
 }
 
-.claude-quota-row {
+.agent-quota-row {
   spacing: 14px;
 }
 
-.claude-quota-meter {
+.agent-quota-meter {
   spacing: 6px;
 }
 
-.claude-quota-name {
+.agent-quota-name {
   font-weight: bold;
 }
 
-.claude-quota-pct {
+.agent-quota-pct {
   font-feature-settings: "tnum";
   min-width: 30px;
 }
 
 /* ---------- Session row ---------- */
-.claude-row {
+.agent-row {
   spacing: 4px;
   padding-top: 0;
   padding-bottom: 0;
 }
 
-.claude-row-main {
+.agent-row-main {
   padding: 6px 8px;
   border-radius: 10px;
 }
 
-.claude-row-main:hover,
-.claude-row-main:focus {
+.agent-row-main:hover,
+.agent-row-main:focus {
   background-color: rgba(127, 127, 127, 0.14);
 }
 
-.claude-row-main:active {
+.agent-row-main:active {
   background-color: rgba(127, 127, 127, 0.24);
 }
 
-.claude-row-content {
+.agent-row-content {
   spacing: 10px;
 }
 
-.claude-row-glyph {
+.agent-row-glyph {
   min-width: 14px;
   padding-top: 1px;
 }
 
-.claude-row-text {
+.agent-row-text {
   spacing: 2px;
   min-width: 380px;
 }
 
-.claude-row-title-row,
-.claude-row-meta {
+.agent-row-title-row,
+.agent-row-meta {
   spacing: 8px;
 }
 
-.claude-row-title {
+.agent-row-title {
   font-weight: bold;
   max-width: 300px;
 }
 
-.claude-row-tag {
+.agent-row-tag {
   font-size: 0.75em;
   padding: 0 5px;
   border-radius: 4px;
   background-color: rgba(127, 127, 127, 0.25);
 }
 
-.claude-row-sub,
-.claude-row-age {
+.agent-row-sub,
+.agent-row-age {
   font-size: 0.85em;
   font-feature-settings: "tnum";
 }
 
-.claude-row-sub {
+.agent-row-sub {
   max-width: 420px;
 }
 
-.claude-timeline {
+.agent-timeline {
   height: 5px;
   margin-top: 4px;
   border-radius: 2px;
 }
 
-.claude-row-buttons {
+.agent-row-buttons {
   spacing: 2px;
 }
 
-.claude-row-button {
+.agent-row-button {
   padding: 6px;
   border-radius: 99px;
 }
 
-.claude-row-button:hover,
-.claude-row-button:focus {
+.agent-row-button:hover,
+.agent-row-button:focus {
   background-color: rgba(127, 127, 127, 0.18);
 }
 
-.claude-legend {
+.agent-legend {
   font-size: 0.8em;
 }

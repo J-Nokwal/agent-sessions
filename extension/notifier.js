@@ -82,7 +82,7 @@ export class SessionNotifier {
 
     _post({title, body, urgency}) {
         if (!this._source) {
-            this._source = new MessageTray.Source({title: 'Claude Sessions', icon: this._gicon});
+            this._source = new MessageTray.Source({title: 'Agent Sessions', icon: this._gicon});
             // A source destroys itself once its last notification is gone.
             this._source.connect('destroy', () => {
                 this._source = null;

@@ -63,7 +63,7 @@ async function main() {
     check(!isRecordLive(2147483000, '1'), 'pid without a /proc entry is dead');
     check(isRecordLive(s[0].pid, undefined), 'record without procStart cannot be disproved -> live');
 
-    const root = GLib.dir_make_tmp('claude-sessions-test-XXXXXX');
+    const root = GLib.dir_make_tmp('agent-sessions-test-XXXXXX');
     const home = `${root}/home`;
     const data = `${root}/data`;
     const def = `${home}/.claude/sessions`;

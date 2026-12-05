@@ -3,7 +3,7 @@
 # Shell extensions directory (edits in ./extension then apply on next load).
 set -euo pipefail
 
-UUID="claude-sessions@claude-gnome-hooks"
+UUID="agent-sessions@j-nokwal.github.io"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/extension"
 DEST_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions"
 DEST="$DEST_DIR/$UUID"

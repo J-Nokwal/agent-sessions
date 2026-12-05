@@ -1,9 +1,11 @@
 {
-  "uuid": "claude-sessions@claude-gnome-hooks",
-  "name": "Claude Sessions",
-  "description": "Shows every running Claude Code session in the top panel: which are working, which are idle and which are waiting for you. Covers ~/.claude, any CLAUDE_CONFIG_DIR and cswap (claude-swap) profiles. Quota bars per account, live activity, status timeline, click to focus the session's window, and notifications when a session needs input or finishes.",
+  "uuid": "agent-sessions@j-nokwal.github.io",
+  "name": "Agent Sessions",
+  "description": "Agent Sessions for Claude Code: shows every running Claude Code session in the top panel, which are working, which are idle and which are waiting for you. Covers ~/.claude, any CLAUDE_CONFIG_DIR and cswap (claude-swap) profiles. Quota bars per account, live activity, status timeline, click to focus the session's window, and notifications when a session needs input or finishes.\n\nReads only local files: Claude Code's session registry, transcripts and usage caches. No network access.\n\nClipboard: writes a resume command to the clipboard when you click \"Copy resume command\". It never reads the clipboard.\n\nUnofficial: not affiliated with or endorsed by Anthropic.",
   "url": "https://github.com/J-Nokwal/claude-gnome-hooks",
-  "shell-version": ["50"],
-  "settings-schema": "org.gnome.shell.extensions.claude-sessions",
+  "shell-version": [
+    "50"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.agent-sessions",
   "version-name": "1.0"
 }

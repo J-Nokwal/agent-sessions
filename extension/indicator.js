@@ -20,11 +20,11 @@ const SPIN_INTERVAL_MS = 80;
 const SPIN_STEP_DEG = 9;
 const BLINK_INTERVAL_MS = 650;
 
-export const ClaudeSessionsIndicator = GObject.registerClass({
-    GTypeName: gtypeName('ClaudeSessionsIndicator'),
-}, class ClaudeSessionsIndicator extends PanelMenu.Button {
+export const AgentSessionsIndicator = GObject.registerClass({
+    GTypeName: gtypeName('AgentSessionsIndicator'),
+}, class AgentSessionsIndicator extends PanelMenu.Button {
     _init(extension, gicon, settings) {
-        super._init(0.0, 'Claude Sessions');
+        super._init(0.0, 'Agent Sessions');
 
         this._extension = extension;
         this._settings = settings;
@@ -37,7 +37,7 @@ export const ClaudeSessionsIndicator = GObject.registerClass({
         this._blinkId = 0;
         this._angle = 0;
 
-        const box = new St.BoxLayout({style_class: 'panel-status-menu-box claude-sessions-box'});
+        const box = new St.BoxLayout({style_class: 'panel-status-menu-box agent-sessions-box'});
         this._icon = new St.Icon({gicon, style_class: 'system-status-icon'});
         this._icon.set_pivot_point(0.5, 0.5);
         this._icon.opacity = DIM;
@@ -46,7 +46,7 @@ export const ClaudeSessionsIndicator = GObject.registerClass({
         this._counts = {};
         for (const status of STATUSES) {
             const label = new St.Label({
-                style_class: `claude-count claude-${status}`,
+                style_class: `agent-count agent-${status}`,
                 y_align: Clutter.ActorAlign.CENTER,
                 visible: false,
             });
@@ -56,9 +56,9 @@ export const ClaudeSessionsIndicator = GObject.registerClass({
             this._counts[status] = label;
         }
 
-        this._quota = new St.BoxLayout({style_class: 'claude-panel-quota', visible: false});
-        this._quotaBar = new Bar(22, 'claude-bar claude-panel-bar');
-        this._quotaLabel = new St.Label({style_class: 'claude-panel-quota-label', y_align: Clutter.ActorAlign.CENTER});
+        this._quota = new St.BoxLayout({style_class: 'agent-panel-quota', visible: false});
+        this._quotaBar = new Bar(22, 'agent-bar agent-panel-bar');
+        this._quotaLabel = new St.Label({style_class: 'agent-panel-quota-label', y_align: Clutter.ActorAlign.CENTER});
         this._quota.add_child(this._quotaBar.actor);
         this._quota.add_child(this._quotaLabel);
         box.add_child(this._quota);
@@ -135,8 +135,8 @@ export const ClaudeSessionsIndicator = GObject.registerClass({
         this._quotaBar.set(pct);
         this._quotaLabel.text = `${Math.round(pct)}%`;
         for (const l of ['low', 'mid', 'high'])
-            this._quotaLabel.remove_style_class_name(`claude-level-text-${l}`);
-        this._quotaLabel.add_style_class_name(`claude-level-text-${usageLevel(pct)}`);
+            this._quotaLabel.remove_style_class_name(`agent-level-text-${l}`);
+        this._quotaLabel.add_style_class_name(`agent-level-text-${usageLevel(pct)}`);
     }
 
     _syncVisibility() {
@@ -257,7 +257,7 @@ export const ClaudeSessionsIndicator = GObject.registerClass({
 
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         if (opts.showTimeline && active.length > 0) {
-            const legend = new PopupMenu.PopupMenuItem('', {reactive: false, can_focus: false, style_class: 'claude-legend'});
+            const legend = new PopupMenu.PopupMenuItem('', {reactive: false, can_focus: false, style_class: 'agent-legend'});
             legend.label.clutter_text.set_markup(
                 `Timeline: last ${opts.timelineMinutes} min   ` +
                 '<span foreground="#62a0ea">■</span> working  ' +

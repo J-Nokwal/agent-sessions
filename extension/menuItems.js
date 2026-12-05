@@ -42,14 +42,14 @@ function tagFor(session) {
 
 /** A small horizontal bar; `set(pct)` fills it and picks a severity colour. */
 export class Bar {
-    constructor(widthPx, styleClass = 'claude-bar') {
+    constructor(widthPx, styleClass = 'agent-bar') {
         this._width = widthPx;
         this.actor = new St.Widget({
             style_class: styleClass,
             style: `width: ${widthPx}px;`,
             y_align: Clutter.ActorAlign.CENTER,
         });
-        this._fill = new St.Widget({style_class: 'claude-bar-fill'});
+        this._fill = new St.Widget({style_class: 'agent-bar-fill'});
         this.actor.add_child(this._fill);
     }
 
@@ -57,21 +57,21 @@ export class Bar {
         const clamped = Math.max(0, Math.min(100, pct));
         this._fill.style = `width: ${Math.round(this._width * clamped / 100)}px;`;
         for (const l of ['low', 'mid', 'high', 'accent'])
-            this._fill.remove_style_class_name(`claude-level-${l}`);
-        this._fill.add_style_class_name(`claude-level-${level}`);
+            this._fill.remove_style_class_name(`agent-level-${l}`);
+        this._fill.add_style_class_name(`agent-level-${level}`);
     }
 }
 
 /** "5h [bar] 43% · 3h 12m" */
 class QuotaMeter {
     constructor(name) {
-        this.actor = new St.BoxLayout({style_class: 'claude-quota-meter'});
-        this.actor.add_child(new St.Label({text: name, style_class: 'claude-quota-name', y_align: Clutter.ActorAlign.CENTER}));
+        this.actor = new St.BoxLayout({style_class: 'agent-quota-meter'});
+        this.actor.add_child(new St.Label({text: name, style_class: 'agent-quota-name', y_align: Clutter.ActorAlign.CENTER}));
         this._bar = new Bar(70);
         this.actor.add_child(this._bar.actor);
-        this._pct = new St.Label({style_class: 'claude-quota-pct', y_align: Clutter.ActorAlign.CENTER});
+        this._pct = new St.Label({style_class: 'agent-quota-pct', y_align: Clutter.ActorAlign.CENTER});
         this.actor.add_child(this._pct);
-        this._reset = new St.Label({style_class: 'claude-quota-reset', y_align: Clutter.ActorAlign.CENTER});
+        this._reset = new St.Label({style_class: 'agent-quota-reset', y_align: Clutter.ActorAlign.CENTER});
         this._reset.opacity = DIM;
         this.actor.add_child(this._reset);
     }
@@ -87,24 +87,24 @@ class QuotaMeter {
 }
 
 export const ProfileHeaderItem = GObject.registerClass({
-    GTypeName: gtypeName('ClaudeProfileHeaderItem'),
+    GTypeName: gtypeName('AgentProfileHeaderItem'),
 }, class ProfileHeaderItem extends PopupMenu.PopupBaseMenuItem {
     _init() {
-        super._init({reactive: false, can_focus: false, style_class: 'claude-profile-header'});
-        const box = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, style_class: 'claude-profile-box'});
+        super._init({reactive: false, can_focus: false, style_class: 'agent-profile-header'});
+        const box = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, style_class: 'agent-profile-box'});
 
-        const titleRow = new St.BoxLayout({style_class: 'claude-profile-title-row'});
-        this._title = new St.Label({style_class: 'claude-profile-title', x_expand: true});
-        this._count = new St.Label({style_class: 'claude-profile-count', y_align: Clutter.ActorAlign.CENTER});
+        const titleRow = new St.BoxLayout({style_class: 'agent-profile-title-row'});
+        this._title = new St.Label({style_class: 'agent-profile-title', x_expand: true});
+        this._count = new St.Label({style_class: 'agent-profile-count', y_align: Clutter.ActorAlign.CENTER});
         this._count.opacity = DIM;
         titleRow.add_child(this._title);
         titleRow.add_child(this._count);
         box.add_child(titleRow);
 
-        this._quotaRow = new St.BoxLayout({style_class: 'claude-quota-row'});
+        this._quotaRow = new St.BoxLayout({style_class: 'agent-quota-row'});
         this._five = new QuotaMeter('5h');
         this._seven = new QuotaMeter('7d');
-        this._stale = new St.Label({style_class: 'claude-quota-reset', y_align: Clutter.ActorAlign.CENTER});
+        this._stale = new St.Label({style_class: 'agent-quota-reset', y_align: Clutter.ActorAlign.CENTER});
         this._stale.opacity = DIM;
         this._quotaRow.add_child(this._five.actor);
         this._quotaRow.add_child(this._seven.actor);
@@ -134,7 +134,7 @@ export const ProfileHeaderItem = GObject.registerClass({
 });
 
 export const SessionItem = GObject.registerClass({
-    GTypeName: gtypeName('ClaudeSessionItem'),
+    GTypeName: gtypeName('AgentSessionItem'),
 }, class SessionItem extends PopupMenu.PopupBaseMenuItem {
     /**
      * @param {object} params
@@ -144,42 +144,42 @@ export const SessionItem = GObject.registerClass({
     _init({onAction, history}) {
         // The item itself is inert; its main area and buttons are separate
         // siblings, so a click on a button never also triggers the row.
-        super._init({reactive: false, can_focus: false, style_class: 'claude-row'});
+        super._init({reactive: false, can_focus: false, style_class: 'agent-row'});
         this._onAction = onAction;
         this._history = history;
         this._session = null;
         this._opts = null;
 
-        this._main = new St.Button({style_class: 'claude-row-main', x_expand: true, can_focus: true});
+        this._main = new St.Button({style_class: 'agent-row-main', x_expand: true, can_focus: true});
         this._main.connect('clicked', () => this._onAction(this._opts.clickAction, this._session));
 
-        const content = new St.BoxLayout({x_expand: true, style_class: 'claude-row-content'});
-        this._glyph = new St.Label({style_class: 'claude-row-glyph', y_align: Clutter.ActorAlign.START});
+        const content = new St.BoxLayout({x_expand: true, style_class: 'agent-row-content'});
+        this._glyph = new St.Label({style_class: 'agent-row-glyph', y_align: Clutter.ActorAlign.START});
         content.add_child(this._glyph);
 
-        const text = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, style_class: 'claude-row-text'});
-        const titleRow = new St.BoxLayout({style_class: 'claude-row-title-row'});
-        this._name = new St.Label({style_class: 'claude-row-title'});
-        this._tag = new St.Label({style_class: 'claude-row-tag', y_align: Clutter.ActorAlign.CENTER});
-        this._age = new St.Label({style_class: 'claude-row-age', x_expand: true, x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.CENTER});
+        const text = new St.BoxLayout({orientation: Clutter.Orientation.VERTICAL, x_expand: true, style_class: 'agent-row-text'});
+        const titleRow = new St.BoxLayout({style_class: 'agent-row-title-row'});
+        this._name = new St.Label({style_class: 'agent-row-title'});
+        this._tag = new St.Label({style_class: 'agent-row-tag', y_align: Clutter.ActorAlign.CENTER});
+        this._age = new St.Label({style_class: 'agent-row-age', x_expand: true, x_align: Clutter.ActorAlign.END, y_align: Clutter.ActorAlign.CENTER});
         this._age.opacity = DIM;
         titleRow.add_child(this._name);
         titleRow.add_child(this._tag);
         titleRow.add_child(this._age);
         text.add_child(titleRow);
 
-        this._activity = new St.Label({style_class: 'claude-row-sub'});
+        this._activity = new St.Label({style_class: 'agent-row-sub'});
         text.add_child(this._activity);
 
-        const metaRow = new St.BoxLayout({style_class: 'claude-row-meta'});
-        this._meta = new St.Label({style_class: 'claude-row-sub', y_align: Clutter.ActorAlign.CENTER});
+        const metaRow = new St.BoxLayout({style_class: 'agent-row-meta'});
+        this._meta = new St.Label({style_class: 'agent-row-sub', y_align: Clutter.ActorAlign.CENTER});
         this._meta.opacity = DIM;
-        this._contextBar = new Bar(60, 'claude-bar claude-bar-thin');
+        this._contextBar = new Bar(60, 'agent-bar agent-bar-thin');
         metaRow.add_child(this._meta);
         metaRow.add_child(this._contextBar.actor);
         text.add_child(metaRow);
 
-        this._timeline = new St.DrawingArea({style_class: 'claude-timeline', x_expand: true});
+        this._timeline = new St.DrawingArea({style_class: 'agent-timeline', x_expand: true});
         this._timeline.connect('repaint', area => this._paintTimeline(area));
         text.add_child(this._timeline);
 
@@ -187,7 +187,7 @@ export const SessionItem = GObject.registerClass({
         this._main.set_child(content);
         this.add_child(this._main);
 
-        this._buttons = new St.BoxLayout({style_class: 'claude-row-buttons', y_align: Clutter.ActorAlign.CENTER});
+        this._buttons = new St.BoxLayout({style_class: 'agent-row-buttons', y_align: Clutter.ActorAlign.CENTER});
         this._buttons.add_child(this._button('folder-open-symbolic', 'Open folder', 'folder'));
         this._buttons.add_child(this._button('edit-copy-symbolic', 'Copy resume command', 'copy-resume'));
         this.add_child(this._buttons);
@@ -195,7 +195,7 @@ export const SessionItem = GObject.registerClass({
 
     _button(iconName, accessibleName, action) {
         const button = new St.Button({
-            style_class: 'claude-row-button',
+            style_class: 'agent-row-button',
             accessible_name: accessibleName,
             can_focus: true,
             child: new St.Icon({icon_name: iconName, style_class: 'popup-menu-icon'}),
@@ -215,8 +215,8 @@ export const SessionItem = GObject.registerClass({
 
         this._glyph.text = GLYPH[session.status];
         for (const s of ['busy', 'waiting', 'idle'])
-            this._glyph.remove_style_class_name(`claude-${s}`);
-        this._glyph.add_style_class_name(`claude-${session.status}`);
+            this._glyph.remove_style_class_name(`agent-${s}`);
+        this._glyph.add_style_class_name(`agent-${session.status}`);
         this._glyph.opacity = session.status === 'idle' ? DIM : 255;
 
         this._name.text = session.name;
@@ -227,9 +227,9 @@ export const SessionItem = GObject.registerClass({
         this._activity.visible = opts.showActivity || session.status === 'waiting';
         this._activity.text = opts.showActivity ? describeActivity(session) : describeActivity({...session, activity: null});
         if (session.status === 'waiting')
-            this._activity.add_style_class_name('claude-waiting');
+            this._activity.add_style_class_name('agent-waiting');
         else
-            this._activity.remove_style_class_name('claude-waiting');
+            this._activity.remove_style_class_name('agent-waiting');
 
         const metaParts = [shortenPath(session.cwd)];
         const tokens = a?.contextTokens;

@@ -11,9 +11,9 @@
 #   ./load-live.sh --snippet-only  snapshot + print only the command
 set -euo pipefail
 
-UUID="claude-sessions@claude-gnome-hooks"
+UUID="agent-sessions@j-nokwal.github.io"
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/extension"
-BASE="${XDG_RUNTIME_DIR:?XDG_RUNTIME_DIR is not set}/claude-sessions-live"
+BASE="${XDG_RUNTIME_DIR:?XDG_RUNTIME_DIR is not set}/agent-sessions-live"
 
 glib-compile-schemas --strict "$SRC/schemas"
 
