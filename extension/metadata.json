@@ -1,0 +1,9 @@
+{
+  "uuid": "claude-sessions@claude-gnome-hooks",
+  "name": "Claude Sessions",
+  "description": "Shows every running Claude Code session in the top panel: which are working, which are idle and which are waiting for you. Covers ~/.claude, any CLAUDE_CONFIG_DIR and cswap (claude-swap) profiles. Quota bars per account, live activity, status timeline, click to focus the session's window, and notifications when a session needs input or finishes.",
+  "url": "https://github.com/J-Nokwal/claude-gnome-hooks",
+  "shell-version": ["50"],
+  "settings-schema": "org.gnome.shell.extensions.claude-sessions",
+  "version-name": "1.0"
+}

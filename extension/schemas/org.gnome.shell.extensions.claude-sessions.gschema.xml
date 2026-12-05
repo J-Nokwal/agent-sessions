@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.claude-sessions"
+          path="/org/gnome/shell/extensions/claude-sessions/">
+
+    <!-- Notifications -->
+    <key name="notify-waiting" type="b">
+      <default>true</default>
+      <summary>Notify when a session needs input</summary>
+      <description>Show a notification when a session starts waiting for a permission decision or an answer.</description>
+    </key>
+    <key name="notify-finished" type="b">
+      <default>true</default>
+      <summary>Notify when a session finishes</summary>
+      <description>Show a notification when a busy session goes idle and stays idle for two seconds.</description>
+    </key>
+
+    <!-- Panel -->
+    <key name="panel-box" type="s">
+      <choices>
+        <choice value="left"/>
+        <choice value="center"/>
+        <choice value="right"/>
+      </choices>
+      <default>'right'</default>
+      <summary>Panel area</summary>
+      <description>Which part of the top panel holds the indicator.</description>
+    </key>
+    <key name="panel-position-mode" type="s">
+      <choices>
+        <choice value="first"/>
+        <choice value="center"/>
+        <choice value="last"/>
+        <choice value="index"/>
+      </choices>
+      <default>'first'</default>
+      <summary>Position inside the panel area</summary>
+      <description>First, centre, last, or the manual index from panel-index.</description>
+    </key>
+    <key name="panel-index" type="i">
+      <range min="0" max="30"/>
+      <default>0</default>
+      <summary>Manual position index</summary>
+      <description>Position inside the panel area when panel-position-mode is "index" (0 = first).</description>
+    </key>
+    <key name="panel-animations" type="b">
+      <default>true</default>
+      <summary>Animate the panel indicator</summary>
+      <description>Spin the icon while a session is working and blink the waiting count while a session needs you.</description>
+    </key>
+    <key name="panel-show-quota" type="b">
+      <default>true</default>
+      <summary>Show quota in the panel</summary>
+      <description>Show a small 5-hour usage bar for the account with the highest usage among those with running sessions.</description>
+    </key>
+    <key name="hide-when-empty" type="b">
+      <default>false</default>
+      <summary>Hide when no sessions are running</summary>
+      <description>Remove the indicator from the panel while no Claude session is running.</description>
+    </key>
+
+    <!-- Menu -->
+    <key name="show-quota" type="b">
+      <default>true</default>
+      <summary>Show quota bars per account</summary>
+      <description>Show 5-hour and 7-day usage bars with reset countdowns under each profile header.</description>
+    </key>
+    <key name="show-activity" type="b">
+      <default>true</default>
+      <summary>Show live activity</summary>
+      <description>Show what each session is doing (current tool) or your last prompt, read from its transcript.</description>
+    </key>
+    <key name="show-model-context" type="b">
+      <default>true</default>
+      <summary>Show model and context usage</summary>
+      <description>Show each session's model and how many tokens its context holds.</description>
+    </key>
+    <key name="context-window" type="s">
+      <choices>
+        <choice value="auto"/>
+        <choice value="200k"/>
+        <choice value="1m"/>
+      </choices>
+      <default>'auto'</default>
+      <summary>Context window size</summary>
+      <description>"auto" shows the token count only; "200k" or "1m" also draws a fill bar against that size.</description>
+    </key>
+    <key name="show-timeline" type="b">
+      <default>true</default>
+      <summary>Show status timeline</summary>
+      <description>Show a strip per session with its working, waiting and idle periods.</description>
+    </key>
+    <key name="timeline-minutes" type="i">
+      <range min="10" max="480"/>
+      <default>60</default>
+      <summary>Timeline length in minutes</summary>
+      <description>How far back the status timeline reaches.</description>
+    </key>
+
+    <!-- Actions -->
+    <key name="click-action" type="s">
+      <choices>
+        <choice value="focus"/>
+        <choice value="folder"/>
+        <choice value="copy-resume"/>
+        <choice value="none"/>
+      </choices>
+      <default>'focus'</default>
+      <summary>Action when a session is clicked</summary>
+      <description>Focus its terminal window, open its folder, copy a resume command, or do nothing.</description>
+    </key>
+    <key name="show-row-buttons" type="b">
+      <default>true</default>
+      <summary>Show action buttons on sessions</summary>
+      <description>Show small buttons on each session for opening its folder and copying a resume command.</description>
+    </key>
+
+    <!-- Sessions and profiles -->
+    <key name="include-background" type="b">
+      <default>false</default>
+      <summary>Include background sessions</summary>
+      <description>Also list background, daemon and SDK sessions, not only interactive ones.</description>
+    </key>
+    <key name="discover-config-dirs" type="b">
+      <default>true</default>
+      <summary>Find profiles from running sessions</summary>
+      <description>Also watch any CLAUDE_CONFIG_DIR used by a running Claude process, so profiles work without cswap.</description>
+    </key>
+    <key name="extra-config-dirs" type="as">
+      <default>[]</default>
+      <summary>Extra Claude config directories</summary>
+      <description>Additional Claude configuration directories (CLAUDE_CONFIG_DIR values) to watch.</description>
+    </key>
+  </schema>
+</schemalist>

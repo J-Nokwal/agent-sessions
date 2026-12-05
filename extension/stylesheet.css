@@ -1,0 +1,196 @@
+/* ---------- Panel button ---------- */
+.claude-sessions-box {
+  spacing: 6px;
+}
+
+.claude-count {
+  font-feature-settings: "tnum";
+}
+
+.claude-busy {
+  color: #62a0ea;
+}
+
+.claude-waiting {
+  color: #ffa348;
+  font-weight: bold;
+}
+
+.claude-panel-quota {
+  spacing: 4px;
+}
+
+.claude-panel-quota-label {
+  font-size: 0.8em;
+  font-feature-settings: "tnum";
+}
+
+/* ---------- Bars (quota, context, panel) ---------- */
+.claude-bar {
+  height: 6px;
+  border-radius: 3px;
+  background-color: rgba(127, 127, 127, 0.28);
+}
+
+.claude-bar-thin {
+  height: 4px;
+  border-radius: 2px;
+}
+
+.claude-panel-bar {
+  height: 5px;
+  border-radius: 3px;
+  background-color: rgba(255, 255, 255, 0.22);
+}
+
+.claude-bar-fill {
+  height: 6px;
+  border-radius: 3px;
+}
+
+.claude-bar-thin .claude-bar-fill {
+  height: 4px;
+  border-radius: 2px;
+}
+
+.claude-panel-bar .claude-bar-fill {
+  height: 5px;
+}
+
+.claude-level-low { background-color: #57e389; }
+.claude-level-mid { background-color: #ffbe6f; }
+.claude-level-high { background-color: #ff7b63; }
+.claude-level-accent { background-color: #62a0ea; }
+
+.claude-level-text-low { color: #8ff0a4; }
+.claude-level-text-mid { color: #ffbe6f; }
+.claude-level-text-high { color: #ff7b63; }
+
+/* ---------- Profile header ---------- */
+.claude-profile-header {
+  padding-top: 6px;
+  padding-bottom: 2px;
+}
+
+.claude-profile-box {
+  spacing: 4px;
+  min-width: 440px;
+}
+
+.claude-profile-title-row {
+  spacing: 8px;
+}
+
+.claude-profile-title {
+  font-weight: bold;
+  font-size: 0.9em;
+  max-width: 400px;
+}
+
+.claude-profile-count,
+.claude-quota-row {
+  font-size: 0.82em;
+}
+
+.claude-quota-row {
+  spacing: 14px;
+}
+
+.claude-quota-meter {
+  spacing: 6px;
+}
+
+.claude-quota-name {
+  font-weight: bold;
+}
+
+.claude-quota-pct {
+  font-feature-settings: "tnum";
+  min-width: 30px;
+}
+
+/* ---------- Session row ---------- */
+.claude-row {
+  spacing: 4px;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.claude-row-main {
+  padding: 6px 8px;
+  border-radius: 10px;
+}
+
+.claude-row-main:hover,
+.claude-row-main:focus {
+  background-color: rgba(127, 127, 127, 0.14);
+}
+
+.claude-row-main:active {
+  background-color: rgba(127, 127, 127, 0.24);
+}
+
+.claude-row-content {
+  spacing: 10px;
+}
+
+.claude-row-glyph {
+  min-width: 14px;
+  padding-top: 1px;
+}
+
+.claude-row-text {
+  spacing: 2px;
+  min-width: 380px;
+}
+
+.claude-row-title-row,
+.claude-row-meta {
+  spacing: 8px;
+}
+
+.claude-row-title {
+  font-weight: bold;
+  max-width: 300px;
+}
+
+.claude-row-tag {
+  font-size: 0.75em;
+  padding: 0 5px;
+  border-radius: 4px;
+  background-color: rgba(127, 127, 127, 0.25);
+}
+
+.claude-row-sub,
+.claude-row-age {
+  font-size: 0.85em;
+  font-feature-settings: "tnum";
+}
+
+.claude-row-sub {
+  max-width: 420px;
+}
+
+.claude-timeline {
+  height: 5px;
+  margin-top: 4px;
+  border-radius: 2px;
+}
+
+.claude-row-buttons {
+  spacing: 2px;
+}
+
+.claude-row-button {
+  padding: 6px;
+  border-radius: 99px;
+}
+
+.claude-row-button:hover,
+.claude-row-button:focus {
+  background-color: rgba(127, 127, 127, 0.18);
+}
+
+.claude-legend {
+  font-size: 0.8em;
+}
