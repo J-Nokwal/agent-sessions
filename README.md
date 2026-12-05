@@ -102,3 +102,7 @@ gjs -m test/dump.js [--all]       # print what the panel would show right now
 - **Copy resume command** gives `cd <dir> && cswap run N -- --resume <id>`, or `claude --resume <id>` with the matching `CLAUDE_CONFIG_DIR`. If the session is still running, that starts a second Claude on the same conversation.
 - **Context window** can't be read from the files, so it defaults to showing the token count only.
 - GNOME disables extensions while the screen is locked. Changes that happen while locked don't notify, but the panel shows the current state once you unlock.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
