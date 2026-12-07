@@ -58,10 +58,10 @@ async function main() {
     eq(statStartTicks('123 (short) S 1'), null, 'statStartTicks rejects truncated lines');
 
     const s = Array.from({length: 6}, spawnSleeper);
-    check(isRecordLive(s[0].pid, s[0].procStart), 'live sleeper with matching procStart is live');
-    check(!isRecordLive(s[0].pid, '1'), 'live pid with a different procStart reads as recycled');
-    check(!isRecordLive(2147483000, '1'), 'pid without a /proc entry is dead');
-    check(isRecordLive(s[0].pid, undefined), 'record without procStart cannot be disproved -> live');
+    check(await isRecordLive(s[0].pid, s[0].procStart), 'live sleeper with matching procStart is live');
+    check(!await isRecordLive(s[0].pid, '1'), 'live pid with a different procStart reads as recycled');
+    check(!await isRecordLive(2147483000, '1'), 'pid without a /proc entry is dead');
+    check(await isRecordLive(s[0].pid, undefined), 'record without procStart cannot be disproved -> live');
 
     const root = GLib.dir_make_tmp('agent-sessions-test-XXXXXX');
     const home = `${root}/home`;

@@ -48,13 +48,27 @@ export function statStartTicks(text) {
     return rest.length > 19 && /^\d+$/.test(rest[19]) ? rest[19] : null;
 }
 
+/**
+ * Text of /proc/<pid>/<name>, read without blocking the shell.
+ *
+ * @param {number} pid
+ * @param {string} name such as 'stat' or 'environ'
+ * @param {Gio.Cancellable|null} [cancellable]
+ * @returns {Promise<string>}
+ */
+export async function readProc(pid, name, cancellable = null) {
+    const [bytes] = await Gio.File.new_for_path(`/proc/${pid}/${name}`).load_contents_async(cancellable);
+    return decoder.decode(bytes);
+}
+
 /** The start ticks of `pid`; null when it does not exist; '' when unreadable. */
-function procStart(pid) {
+async function procStart(pid, cancellable = null) {
     try {
-        const [, bytes] = GLib.file_get_contents(`/proc/${pid}/stat`);
-        return statStartTicks(decoder.decode(bytes)) ?? '';
+        return statStartTicks(await readProc(pid, 'stat', cancellable)) ?? '';
     } catch (e) {
-        return e.matches?.(GLib.FileError, GLib.FileError.NOENT) ? null : '';
+        if (isCancelled(e))
+            throw e;
+        return e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.NOT_FOUND) ? null : '';
     }
 }
 
@@ -66,10 +80,11 @@ function procStart(pid) {
  *
  * @param {number} pid
  * @param {string|undefined} recordStart
- * @returns {boolean}
+ * @param {Gio.Cancellable|null} [cancellable]
+ * @returns {Promise<boolean>}
  */
-export function isRecordLive(pid, recordStart) {
-    const ticks = procStart(pid);
+export async function isRecordLive(pid, recordStart, cancellable = null) {
+    const ticks = await procStart(pid, cancellable);
     if (ticks === null)
         return false;
     if (typeof recordStart !== 'string' || !/^\d+$/.test(recordStart) || ticks === '')
@@ -78,14 +93,15 @@ export function isRecordLive(pid, recordStart) {
 }
 
 /** CLAUDE_CONFIG_DIR from a process environment, or null when unset/empty. */
-function configDirOf(pid) {
+async function configDirOf(pid, cancellable = null) {
     try {
-        const [, bytes] = GLib.file_get_contents(`/proc/${pid}/environ`);
-        for (const entry of decoder.decode(bytes).split('\0')) {
+        for (const entry of (await readProc(pid, 'environ', cancellable)).split('\0')) {
             if (entry.startsWith('CLAUDE_CONFIG_DIR='))
                 return entry.slice('CLAUDE_CONFIG_DIR='.length) || null;
         }
-    } catch {
+    } catch (e) {
+        if (isCancelled(e))
+            throw e;
         // gone, or not ours
     }
     return null;
@@ -275,7 +291,7 @@ export class SessionScanner {
                     continue;
 
                 const {pid} = record;
-                if (seenPids.has(pid) || !isRecordLive(pid, record.procStart))
+                if (seenPids.has(pid) || !await isRecordLive(pid, record.procStart, this._cancellable))
                     continue;
 
                 const kind = record.kind ?? 'interactive';
@@ -420,13 +436,13 @@ export class SessionScanner {
         const dirs = new Set();
         for (const name of names) {
             const pid = parseInt(name, 10);
-            const start = procStart(pid);
+            const start = await procStart(pid, this._cancellable);
             if (start === null)
                 continue;
             const key = `${pid}:${start}`;
             live.add(key);
             if (!this._discovered.has(key))
-                this._discovered.set(key, configDirOf(pid));
+                this._discovered.set(key, await configDirOf(pid, this._cancellable));
             const dir = this._discovered.get(key);
             if (dir)
                 dirs.add(dir);

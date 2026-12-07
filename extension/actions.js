@@ -2,23 +2,33 @@
 // command that resumes it with the right profile.
 
 import Gio from 'gi://Gio';
-import GLib from 'gi://GLib';
 import Meta from 'gi://Meta';
 import St from 'gi://St';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import {readProc} from './scanner.js';
+
 const MAX_ANCESTORS = 16;
 
-function parentPid(pid) {
+async function parentPid(pid) {
     try {
-        const [, bytes] = GLib.file_get_contents(`/proc/${pid}/stat`);
-        const text = new TextDecoder().decode(bytes);
+        const text = await readProc(pid, 'stat');
         const ppid = parseInt(text.slice(text.lastIndexOf(')') + 1).trim().split(/\s+/)[1], 10);
         return Number.isInteger(ppid) ? ppid : 0;
     } catch {
         return 0;
     }
+}
+
+/** `pid` followed by its parent, grandparent, … up to (not including) init. */
+async function ancestry(pid) {
+    const chain = [];
+    for (let i = 0; i < MAX_ANCESTORS && pid > 1; i++) {
+        chain.push(pid);
+        pid = await parentPid(pid);
+    }
+    return chain;
 }
 
 function osd(iconName, text) {
@@ -30,9 +40,13 @@ function osd(iconName, text) {
  * (shell -> terminal agent -> terminal) until a process owns a window. When
  * one process owns several windows, prefer the one titled after the session.
  *
- * @returns {boolean} whether a window was found
+ * @returns {Promise<boolean>} whether a window was found
  */
-export function focusSessionWindow(session) {
+export async function focusSessionWindow(session) {
+    // Read /proc first; match windows only afterwards, so none can close
+    // between being found and being activated.
+    const chain = await ancestry(session.pid);
+
     const byPid = new Map();
     for (const win of global.display.get_tab_list(Meta.TabList.NORMAL_ALL, null)) {
         const pid = win.get_pid();
@@ -43,15 +57,13 @@ export function focusSessionWindow(session) {
         }
     }
 
-    let pid = session.pid;
-    for (let i = 0; i < MAX_ANCESTORS && pid > 1; i++) {
+    for (const pid of chain) {
         const windows = byPid.get(pid);
         if (windows) {
             const win = windows.find(w => (w.get_title() ?? '').includes(session.name)) ?? windows[0];
             Main.activateWindow(win);
             return true;
         }
-        pid = parentPid(pid);
     }
     osd('dialog-information-symbolic', `No window found for ${session.name}`);
     return false;
@@ -93,7 +105,10 @@ export function copyResumeCommand(session) {
 export function runAction(action, session) {
     switch (action) {
     case 'focus':
-        return focusSessionWindow(session);
+        return focusSessionWindow(session).catch(e => {
+            console.warn(`[agent-sessions] focus window: ${e}`);
+            return false;
+        });
     case 'folder':
         return openFolder(session);
     case 'copy-resume':

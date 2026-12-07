@@ -84,6 +84,16 @@ class QuotaMeter {
         this._pct.text = `${Math.round(win.pct)}%`;
         this._reset.text = win.resetsAt && win.resetsAt > now ? `↻ ${formatCountdown(win.resetsAt - now)}` : '';
     }
+
+    destroy() {
+        this._pct.destroy();
+        this._reset.destroy();
+        this.actor.destroy();
+        this.actor = null;
+        this._bar = null;
+        this._pct = null;
+        this._reset = null;
+    }
 }
 
 export const ProfileHeaderItem = GObject.registerClass({
@@ -112,6 +122,15 @@ export const ProfileHeaderItem = GObject.registerClass({
         box.add_child(this._quotaRow);
 
         this.add_child(box);
+
+        // The meters' actors are our children; the meters are plain objects,
+        // so release them explicitly while those children still exist.
+        this.connect('destroy', () => {
+            this._five.destroy();
+            this._seven.destroy();
+            this._five = null;
+            this._seven = null;
+        });
     }
 
     update(profile, opts) {
