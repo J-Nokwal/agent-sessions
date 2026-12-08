@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    container: fedora:rawhide
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install GNOME tooling
+        run: |
+          dnf install -y gjs glib2 gnome-shell jq python3
+          # gnome-extensions is shipped by gnome-shell; check it is present.
+          gnome-extensions --version
+
+      - name: Unit tests
+        run: |
+          for t in test/*.test.js; do
+            echo "== $t"
+            gjs -m "$t"
+          done
+
+      - name: Check metadata.json
+        run: |
+          jq -e '.uuid == "agent-sessions@j-nokwal.github.io"' extension/metadata.json
+          jq -e '."shell-version" | index("51")' extension/metadata.json
+          jq -e '."version-name" | type == "string"' extension/metadata.json
+
+      - name: Check tag matches version-name
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          version=$(jq -r '."version-name"' extension/metadata.json)
+          if [ "$tag" != "$version" ]; then
+            echo "tag v$tag does not match version-name $version" >&2
+            exit 1
+          fi
+
+      - name: Build zip
+        run: ./pack.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: extension-zip
+          path: dist/*.shell-extension.zip
+
+  publish:
+    # Only tagged releases (v1.2, v1.3, ...) are uploaded to extensions.gnome.org.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-latest
+    container: fedora:rawhide
+    environment: extensions-gnome-org
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install GNOME tooling
+        run: dnf install -y gnome-shell glib2 gjs
+
+      - name: Build zip
+        run: ./pack.sh
+
+      - name: Upload to extensions.gnome.org
+        env:
+          EGO_USERNAME: ${{ secrets.EGO_USERNAME }}
+          EGO_PASSWORD: ${{ secrets.EGO_PASSWORD }}
+        run: |
+          # Password is passed on stdin (-P -) so it never appears in argv or logs.
+          printf '%s' "$EGO_PASSWORD" | gnome-extensions upload \
+            -u "$EGO_USERNAME" -P - --accept-tos \
+            dist/agent-sessions@j-nokwal.github.io.shell-extension.zip
